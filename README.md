@@ -27,6 +27,12 @@ A interface está em inglês. Os títulos e as cadeiras mantêm o idioma em que 
 |:---:|:---:|:---:|:---:|
 | ![Aviso ao tentar inserir a mesma citação duas vezes](docs/screenshots/duplicado.webp) | ![Seleção de uma fotografia na galeria do Android](docs/screenshots/galeria.webp) | ![Coordenadas associadas à nota e opções para as atualizar ou remover](docs/screenshots/localizacao.webp) | ![Localização da nota aberta no Google Maps](docs/screenshots/mapa.webp) |
 
+#### Perfil e segurança
+
+| Tema claro · Bloqueio biométrico ativo | Tema escuro · Pré-visualização ativa |
+|:---:|:---:|
+| <img src="docs/screenshots/biometria.png" width="300" alt="Perfil em modo claro com o bloqueio biométrico ativo"> | <img src="docs/screenshots/modo-escuro.png" width="300" alt="Perfil em modo escuro com a pré-visualização das notas e a biometria ativas"> |
+
 <!-- Inserir aqui a ligação pública para o vídeo de demonstração. -->
 
 ## 2. Funcionalidades
