@@ -15,7 +15,19 @@ Quando chega a altura de estudar, posso escolher a cadeira, pesquisar termos sem
 
 O Firebase associa os apontamentos à conta de cada estudante. A lista acompanha as alterações guardadas no Firestore e os anexos ficam no Storage. No dispositivo Android, o estudante pode ocultar a pré-visualização das notas, proteger uma nota específica e escolher o tema e o idioma da interface.
 
-<!-- Inserir aqui a ligação pública para o vídeo de demonstração e 6 a 10 capturas da versão final. -->
+### Capturas de ecrã
+
+A interface está em inglês. Os títulos e as cadeiras mantêm o idioma em que foram escritos.
+
+| Início de sessão | Notas por cadeira | Citações | Editor de notas |
+|:---:|:---:|:---:|:---:|
+| ![Entrada por e-mail ou Google](docs/screenshots/login.webp) | ![Pesquisa, filtros e citação do dia](docs/screenshots/notas.webp) | ![Pesquisa por texto ou autor e acesso aos favoritos](docs/screenshots/citacoes.webp) | ![Nota com o nome do autor a negrito](docs/screenshots/editor.webp) |
+
+| Citação repetida | Fotografias | Localização da nota | Google Maps |
+|:---:|:---:|:---:|:---:|
+| ![Aviso ao tentar inserir a mesma citação duas vezes](docs/screenshots/duplicado.webp) | ![Seleção de uma fotografia na galeria do Android](docs/screenshots/galeria.webp) | ![Coordenadas associadas à nota e opções para as atualizar ou remover](docs/screenshots/localizacao.webp) | ![Localização da nota aberta no Google Maps](docs/screenshots/mapa.webp) |
+
+<!-- Inserir aqui a ligação pública para o vídeo de demonstração. -->
 
 ## 2. Funcionalidades
 
