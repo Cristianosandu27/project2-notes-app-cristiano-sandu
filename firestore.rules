@@ -1,0 +1,53 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function validName(name) {
+      return name is string && name.matches('[a-zA-Z0-9]{20}[.]jpg');
+    }
+
+    match /users/{uid}/imageCleanup/{fileName} {
+      allow read, delete: if request.auth != null && request.auth.uid == uid;
+      allow create: if request.auth != null && request.auth.uid == uid
+        && (validName(fileName) || fileName.matches('[a-zA-Z0-9]{20}[.]m4a'))
+        && request.resource.data.keys().hasOnly(['noteId', 'createdAt'])
+        && request.resource.data.noteId is string
+        && request.resource.data.noteId.matches('[a-zA-Z0-9]{20}')
+        && request.resource.data.createdAt == request.time;
+    }
+
+    match /users/{uid}/notes/{noteId} {
+      function ownsNotes() {
+        return request.auth != null && request.auth.uid == uid;
+      }
+
+      function validFields() {
+        let data = request.resource.data;
+        let fields = ['title', 'content', 'subject', 'createdAt', 'updatedAt'];
+        let audio = data.get('audio', null);
+        let images = data.get('images', []);
+        return (audio == null || (audio is string && audio.matches('[a-zA-Z0-9]{20}[.]m4a')))
+          && (!('richText' in data) || (data.richText is string
+              && data.richText.size() > 0 && data.richText.size() <= 180000))
+          && (!('location' in data) || data.location is latlng)
+          && images is list && images.size() <= 6
+          && (images.size() <= 0 || validName(images[0]))
+          && (images.size() <= 1 || validName(images[1]))
+          && (images.size() <= 2 || validName(images[2]))
+          && (images.size() <= 3 || validName(images[3]))
+          && (images.size() <= 4 || validName(images[4]))
+          && (images.size() <= 5 || validName(images[5]))
+          && data.keys().hasOnly(fields.concat(['images', 'audio', 'location', 'richText'])) && data.keys().hasAll(fields)
+          && data.title is string && data.title.size() > 0 && data.title.size() <= 100
+          && data.subject is string && data.subject.size() > 0 && data.subject.size() <= 60
+          && data.content is string && data.content.size() > 0 && data.content.size() <= 10000
+          && data.updatedAt == request.time;
+      }
+
+      allow read, delete: if ownsNotes();
+      allow create: if ownsNotes() && validFields()
+        && request.resource.data.createdAt == request.time;
+      allow update: if ownsNotes() && validFields()
+        && request.resource.data.createdAt == resource.data.createdAt;
+    }
+  }
+}

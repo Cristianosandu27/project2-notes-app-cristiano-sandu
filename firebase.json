@@ -1,0 +1,27 @@
+{
+  "flutter": {
+    "platforms": {
+      "android": {
+        "default": {
+          "projectId": "notas-por-cadeira",
+          "appId": "1:839813193160:android:3a4be6a5d9340e41e6b4fd",
+          "fileOutput": "android/app/google-services.json"
+        }
+      },
+      "dart": {
+        "lib/firebase_options.dart": {
+          "projectId": "notas-por-cadeira",
+          "configurations": {
+            "android": "1:839813193160:android:3a4be6a5d9340e41e6b4fd"
+          }
+        }
+      }
+    }
+  },
+  "firestore": {
+    "rules": "firestore.rules"
+  },
+  "storage": {
+    "rules": "storage.rules"
+  }
+}
